@@ -1,0 +1,8 @@
+{
+  "name": "Korpora CEO",
+  "description": "Game simulasi CEO membangun perusahaan, struktur organisasi ke bawah (org chart), merekrut Department Head & staf, serta mengatur gaji dan bonus karyawan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile for cloud save ownership and display metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this profile (immutable)."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "User email address (PII, strictly owner-only)."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown inside the game header and account menu."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile update."
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "GameSave": {
+      "title": "GameSave",
+      "description": "Owner-scoped cloud save snapshot for Korpora CEO game state.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this save slot (immutable)."
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Current saved company name."
+        },
+        "companyLevel": {
+          "type": "number",
+          "description": "Company level (1-20)."
+        },
+        "month": {
+          "type": "number",
+          "description": "Current simulation month (>= 1)."
+        },
+        "cash": {
+          "type": "number",
+          "description": "Current company cash balance."
+        },
+        "deviceMode": {
+          "type": "string",
+          "enum": ["pc", "hp"],
+          "description": "Preferred UI layout mode."
+        },
+        "schemaVersion": {
+          "type": "number",
+          "description": "Cloud save schema version."
+        },
+        "saveData": {
+          "type": "object",
+          "description": "Native Firestore map storing the sanitized CompanyState object."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the save slot was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest save."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "companyName",
+        "companyLevel",
+        "month",
+        "cash",
+        "deviceMode",
+        "schemaVersion",
+        "saveData",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile containing PII (email). Strictly restricted to the owner."
+    },
+    "/users/{userId}/saves/{saveId}": {
+      "schema": { "$ref": "#/entities/GameSave" },
+      "description": "Owner-scoped cloud save snapshots for Korpora CEO."
+    }
+  }
+}
