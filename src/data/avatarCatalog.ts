@@ -8,6 +8,8 @@ export interface AvatarStyleSpec {
   imageUrl: string;
 }
 
+const ASSET_BASE = `${import.meta.env.BASE_URL}src/assets/images/`;
+
 export const AVATAR_CATALOG: AvatarStyleSpec[] = [
   // 7 Karakter Anime Profesional Cowo
   {
@@ -15,49 +17,49 @@ export const AVATAR_CATALOG: AvatarStyleSpec[] = [
     gender: 'male',
     name: 'Arjuna',
     styleLabel: 'Jas Navy Eksekutif',
-    imageUrl: '/src/assets/images/art_ceo_anime_male_1797096577461.jpg',
+    imageUrl: `${ASSET_BASE}art_ceo_anime_male_1797096577461.jpg`,
   },
   {
     id: 'art_m_02',
     gender: 'male',
     name: 'Raka',
     styleLabel: 'Kacamata Tech Blazer',
-    imageUrl: '/src/assets/images/anime_pro_male_02_1797113166273.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_male_02_1797113166273.jpg`,
   },
   {
     id: 'art_m_03',
     gender: 'male',
     name: 'Darma',
     styleLabel: 'Kemeja Putih & Dasi Emerald',
-    imageUrl: '/src/assets/images/anime_pro_male_03_1797113166335.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_male_03_1797113166335.jpg`,
   },
   {
     id: 'art_m_04',
     gender: 'male',
     name: 'Wibowo',
     styleLabel: 'Direktur Senior Charcoal',
-    imageUrl: '/src/assets/images/anime_pro_male_04_1797113166468.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_male_04_1797113166468.jpg`,
   },
   {
     id: 'art_m_05',
     gender: 'male',
     name: 'Bima',
     styleLabel: 'Blazer & Turtleneck Navy',
-    imageUrl: '/src/assets/images/anime_pro_male_05_1797163945139.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_male_05_1797163945139.jpg`,
   },
   {
     id: 'art_m_06',
     gender: 'male',
     name: 'Gibran',
     styleLabel: 'Jas Charcoal & Dasi Marun',
-    imageUrl: '/src/assets/images/anime_pro_male_06_1797163944820.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_male_06_1797163944820.jpg`,
   },
   {
     id: 'art_m_07',
     gender: 'male',
     name: 'Tama',
     styleLabel: 'Rompi Kantor & Kemeja Biru',
-    imageUrl: '/src/assets/images/anime_pro_male_07_1797163944559.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_male_07_1797163944559.jpg`,
   },
 
   // 6 Karakter Anime Profesional Cewe
@@ -66,42 +68,42 @@ export const AVATAR_CATALOG: AvatarStyleSpec[] = [
     gender: 'female',
     name: 'Sinta',
     styleLabel: 'Blazer Charcoal Eksekutif',
-    imageUrl: '/src/assets/images/anime_pro_female_01_1797113163314.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_female_01_1797113163314.jpg`,
   },
   {
     id: 'art_f_02',
     gender: 'female',
     name: 'Hana',
     styleLabel: 'Hijab Mauve & Blazer Navy',
-    imageUrl: '/src/assets/images/anime_pro_female_02_1797113165650.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_female_02_1797113165650.jpg`,
   },
   {
     id: 'art_f_03',
     gender: 'female',
     name: 'Kirana',
     styleLabel: 'Kacamata Bulat & Blazer Marun',
-    imageUrl: '/src/assets/images/anime_pro_female_03_1797113166692.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_female_03_1797113166692.jpg`,
   },
   {
     id: 'art_f_04',
     gender: 'female',
     name: 'Nadia',
     styleLabel: 'Ponytail & Blazer Emerald',
-    imageUrl: '/src/assets/images/anime_pro_female_04_1797163945535.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_female_04_1797163945535.jpg`,
   },
   {
     id: 'art_f_05',
     gender: 'female',
     name: 'Alya',
     styleLabel: 'Hijab Sage & Blazer Krem',
-    imageUrl: '/src/assets/images/anime_pro_female_05_1797163946479.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_female_05_1797163946479.jpg`,
   },
   {
     id: 'art_f_06',
     gender: 'female',
     name: 'Mika',
     styleLabel: 'Bob Pendek & Kacamata Cat-Eye',
-    imageUrl: '/src/assets/images/anime_pro_female_06_1797163946587.jpg',
+    imageUrl: `${ASSET_BASE}anime_pro_female_06_1797163946587.jpg`,
   },
 ];
 
@@ -140,7 +142,10 @@ const FEMALE_NAME_HINTS = [
 
 export function resolveFallbackAvatarId(name: string, avatarUrl?: string): string {
   if (avatarUrl) {
-    const matched = AVATAR_CATALOG.find((a) => a.imageUrl === avatarUrl);
+    const fileName = avatarUrl.split('/').pop();
+    const matched = AVATAR_CATALOG.find(
+      (a) => a.imageUrl === avatarUrl || (fileName && a.imageUrl.endsWith(`/${fileName}`))
+    );
     if (matched) return matched.id;
   }
   const lower = name.trim().toLowerCase();
